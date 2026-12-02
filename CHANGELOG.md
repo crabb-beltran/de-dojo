@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — Orquestación de aprobaciones
+### Añadido
+- `orchestration/`: DAG de Apache Airflow `approve_paid_users` que aprueba automáticamente en Supabase (`profiles.approved`) las cuentas con pago confirmado, reemplazando el paso manual del administrador. Valida el archivo de pagos (columnas, correos, montos, solo `paid`, deduplicación), es idempotente, rechaza archivos corruptos sin aprobar nada y emite una alerta clara cuando el archivo llega tarde. Docker Compose (Airflow 2.10 + Postgres), Makefile, scripts de incidente/corrección y 7 pruebas unitarias.
+- Aditivo: la aplicación web (`index.html`) no cambia.
+
 ## [1.1.1] — 2026-11-22 · Validación TRL5
 ### Corregido
 - El registro envía `redirect_to`, de modo que el correo de confirmación regresa a la misma URL y edición (antes llevaba a un 404).
