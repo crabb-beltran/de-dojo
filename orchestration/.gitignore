@@ -1,0 +1,9 @@
+.env
+logs/*
+!logs/.gitkeep
+data/payments/inbox/*.csv
+data/payments/processed/*.csv
+data/payments/rejected/*.csv
+data/reports/
+__pycache__/
+.pytest_cache/

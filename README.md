@@ -38,6 +38,7 @@ A browser-based training platform to **practice and self-assess Data Engineering
 - **[docs/ACCOUNTS.md](docs/ACCOUNTS.md)** — user accounts, the admin approval gate and billing (Supabase setup + SQL).
 - **[docs/AUTHORING.md](docs/AUTHORING.md)** — how to add exercises to the `EX` array (no build step).
 - **[workers/ai-tutor/README.md](workers/ai-tutor/README.md)** — the optional serverless AI-tutor proxy.
+- **[orchestration/README.md](orchestration/README.md)** — Apache Airflow DAG that approves paid accounts automatically (replaces the manual approval step), with a Docker setup and an incident → fix demo.
 
 ### Training modes
 - **Practice** — guided navigation with progressive unlock, per-exercise countdown, instant grading and XP.
