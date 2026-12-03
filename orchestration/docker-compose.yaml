@@ -40,15 +40,19 @@ services:
 
   airflow-init:
     <<: *airflow-common
-    entrypoint: /bin/bash
+    # Keep the image's own entrypoint: it registers the host UID (AIRFLOW_UID)
+    # as a real user. Overriding it with /bin/bash breaks getpass.getuser().
     command:
+      - bash
       - -c
       - |
-        airflow db migrate &&
+        set -e
+        airflow db migrate
         airflow users create --role Admin \
           --username "$${_AIRFLOW_WWW_USER_USERNAME:-admin}" \
           --password "$${_AIRFLOW_WWW_USER_PASSWORD:-admin}" \
-          --firstname Data --lastname Engineer --email admin@example.com || true
+          --firstname Data --lastname Engineer --email admin@example.com \
+          || echo "admin user already exists"
     restart: "no"
 
   airflow-webserver:
